@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkHotel — Otelcilik Sektörü İş Platformu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy-mid: #1A2E42;
+  --navy-light: #243B55;
+  --gold: #C9963A;
+  --gold-light: #E8B96A;
+  --gold-pale: #F5E6C8;
+  --cream: #F8F5F0;
+  --cream-dark: #EDE8E0;
+  --text: #1A1A1A;
+  --text-mid: #4A4A4A;
+  --text-muted: #7A7A7A;
+  --white: #FFFFFF;
+  --border: rgba(13,27,42,0.12);
+  --border-gold: rgba(201,150,58,0.3);
+  --danger: #C0392B;
+  --success: #1A6B3A;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 2px 12px rgba(13,27,42,0.08);
+  --shadow-md: 0 4px 24px rgba(13,27,42,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── TYPOGRAPHY ── */
+.display { font-family: 'Playfair Display', serif; }
+
+/* ── NAVBAR ── */
+.navbar {
+  background: var(--navy);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(201,150,58,0.2);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--white);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  cursor: pointer;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.7);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.lang-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+
+.nav-btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+  border: none;
+  padding: 6px 16px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-btn-primary:hover { background: var(--gold-light); }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── HERO SPLIT ── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 60px);
+}
+
+.hero-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4rem 3.5rem;
+  cursor: pointer;
+  transition: flex 0.5s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+}
+
+.hero-side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.hero-hotel {
+  background: var(--navy);
+}
+.hero-hotel::before { background: var(--navy-mid); }
+.hero-hotel:hover::before { opacity: 1; }
+
+.hero-worker {
+  background: var(--cream-dark);
+  border-left: 1px solid var(--border);
+}
+.hero-worker::before { background: var(--cream); }
+.hero-worker:hover::before { opacity: 1; }
+
+.hero-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-hotel .hero-tag { color: var(--gold); }
+.hero-worker .hero-tag { color: var(--text-muted); }
+
+.hero-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-hotel .hero-title { color: var(--white); }
+.hero-worker .hero-title { color: var(--navy); }
+
+.hero-sub {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-bottom: 2rem;
+  max-width: 360px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-hotel .hero-sub { color: rgba(255,255,255,0.65); }
+.hero-worker .hero-sub { color: var(--text-mid); }
+
+.hero-cta {
+  position: relative;
+  z-index: 1;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-hotel .hero-cta {
+  background: var(--gold);
+  color: var(--navy);
+}
+.hero-hotel .hero-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.hero-worker .hero-cta {
+  background: var(--navy);
+  color: var(--white);
+}
+.hero-worker .hero-cta:hover { background: var(--navy-mid); transform: translateY(-1px); }
+
+.hero-divider {
+  width: 40px;
+  height: 2px;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.hero-hotel .hero-divider { background: var(--gold); }
+.hero-worker .hero-divider { background: var(--navy); }
+
+.hero-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  display: block;
+}
+.stat-label { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ── AUTH PAGES ── */
+.auth-wrap {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--cream);
+}
+
+.auth-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+
+.auth-card-sub {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.type-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+  background: var(--cream-dark);
+  padding: 4px;
+  border-radius: var(--radius);
+}
+
+.type-btn {
+  background: transparent;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-muted);
+}
+
+.type-btn.active {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: var(--shadow);
+}
+
+.form-group { margin-bottom: 1.1rem; }
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-input:focus { border-color: var(--gold); }
+.form-input.error { border-color: var(--danger); }
+
+.form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  cursor: pointer;
+}
+.form-select:focus { border-color: var(--gold); }
+
+.form-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.form-error {
+  font-size: 0.75rem;
+  color: var(--danger);
+  margin-top: 4px;
+  display: none;
+}
+.form-error.show { display: block; }
+
+.btn-primary {
+  width: 100%;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  padding: 12px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 0.5rem;
+}
+.btn-primary:hover { background: var(--navy-mid); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-mid);
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--navy); color: var(--navy); }
+
+.auth-switch {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.auth-link {
+  color: var(--gold);
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+}
+.auth-link:hover { text-decoration: underline; }
+
+/* email domain badge */
+.domain-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--gold-pale);
+  color: #6B4E1A;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+/* verification notice */
+.verify-notice {
+  background: #EBF5FB;
+  border: 1px solid #AED6F1;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  color: #154360;
+  display: none;
+}
+.verify-notice.show { display: block; }
+
+/* ── LISTINGS PAGE ── */
+.listings-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--navy);
+}
+
+.page-sub { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
+
+.filter-bar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.filter-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 140px; }
+.filter-label { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); }
+.filter-input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  background: var(--cream);
+}
+.filter-input:focus { border-color: var(--gold); background: var(--white); }
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1.5rem;
+  background: var(--white);
+  padding: 4px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  width: fit-content;
+}
+
+.tab {
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+}
+.tab.active { background: var(--navy); color: var(--white); }
+
+.listings-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.listing-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: start;
+}
+.listing-card:hover { border-color: var(--gold); box-shadow: var(--shadow); transform: translateY(-1px); }
+
+.listing-card.hotel-card { border-left: 3px solid var(--gold); }
+.listing-card.worker-card { border-left: 3px solid var(--navy); }
+
+.listing-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.listing-company {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.listing-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tag {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.tag-dept { background: var(--gold-pale); color: #6B4E1A; }
+.tag-city { background: #EAF0FA; color: #1A3A6B; }
+.tag-exp { background: #EAF5EE; color: #1A5C35; }
+.tag-contract { background: #F5EAF5; color: #5C1A5C; }
+.tag-lang { background: #F5F0EA; color: #5C4A1A; }
+
+.listing-meta {
+  text-align: right;
+  min-width: 120px;
+}
+
+.listing-date { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; }
+.listing-type-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.badge-hotel { background: var(--gold-pale); color: #6B4E1A; }
+.badge-worker { background: #EAF0FA; color: #1A3A6B; }
+
+/* ── NEW LISTING ── */
+.new-listing-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.section-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-card-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ── ADMIN ── */
+.admin-wrap {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 60px);
+}
+
+.admin-sidebar {
+  background: var(--navy);
+  padding: 1.5rem 1rem;
+}
+
+.admin-nav-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  padding: 0 0.5rem;
+  margin-bottom: 0.75rem;
+  margin-top: 1rem;
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.83rem;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  margin-bottom: 2px;
+}
+
+.admin-nav-btn:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+.admin-nav-btn.active { background: rgba(201,150,58,0.15); color: var(--gold); }
+
+.admin-main {
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.admin-header {
+  margin-bottom: 1.5rem;
+}
+
+.admin-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--navy);
+}
+
+.admin-sub { color: var(--text-muted); font-size: 0.83rem; margin-top: 4px; }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.metric-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.metric-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.metric-delta {
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+.metric-delta.up { color: var(--success); }
+.metric-delta.pending { color: #E67E22; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--cream);
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--cream-dark);
+  vertical-align: middle;
+}
+
+.data-table tr:hover td { background: var(--cream); }
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.status-pending { background: #FEF9EC; color: #7D5A0A; }
+.status-approved { background: #EAF5EE; color: #1A5C35; }
+.status-rejected { background: #FDECEC; color: #7D1A1A; }
+
+.action-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text-mid);
+  transition: all 0.15s;
+}
+
+.action-btn:hover { background: var(--cream); }
+.action-btn.approve { border-color: var(--success); color: var(--success); }
+.action-btn.approve:hover { background: #EAF5EE; }
+.action-btn.reject { border-color: var(--danger); color: var(--danger); }
+.action-btn.reject:hover { background: #FDECEC; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(13,27,42,0.6);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+
+.modal-sub { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 1.25rem; }
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--cream-dark);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+.modal-close:hover { background: var(--border); color: var(--text); }
+
+/* ── KVKK ── */
+.kvkk-text {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.checkbox-row input[type=checkbox] {
+  margin-top: 2px;
+  accent-color: var(--navy);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  font-size: 0.8rem;
+  color: var(--text-mid);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--navy);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 500;
+  z-index: 999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s;
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-left: 3px solid var(--gold); }
+.toast.error { border-left: 3px solid var(--danger); }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+}
+.empty-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.empty-title { font-size: 1rem; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; }
+.empty-sub { font-size: 0.83rem; }
+
+/* ── DETAIL VIEW ── */
+.detail-header {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+.detail-logo {
+  width: 56px;
+  height: 56px;
+  background: var(--navy);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.detail-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 4px; }
+.detail-company { color: var(--text-muted); font-size: 0.85rem; }
+
+.detail-section { margin-bottom: 1.25rem; }
+.detail-section-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+.detail-text { font-size: 0.88rem; line-height: 1.7; color: var(--text-mid); }
+
+.apply-btn {
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  padding: 13px 28px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+.apply-btn:hover { background: var(--navy-mid); }
+
+/* ── PROFILE ── */
+.profile-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  background: var(--navy);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.profile-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); }
+.profile-role { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-side { min-height: 50vh; padding: 2.5rem 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .admin-wrap { grid-template-columns: 1fr; }
+  .admin-sidebar { display: none; }
+  .filter-bar { flex-direction: column; }
+  .listing-card { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo" onclick="showPage('home')">Work<span>Hotel</span></div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()">EN</button>
+    <span id="nav-auth-links">
+      <button class="nav-btn" onclick="showPage('login')" data-tr="Giriş Yap" data-en="Login">Giriş Yap</button>
+      <button class="nav-btn-primary" onclick="showPage('register')" data-tr="Üye Ol" data-en="Sign Up">Üye Ol</button>
+    </span>
+    <span id="nav-user-links" style="display:none; align-items:center; gap:0.75rem;">
+      <button class="nav-btn" onclick="showPage('listings')" data-tr="İlanlar" data-en="Listings">İlanlar</button>
+      <button class="nav-btn" onclick="showPage('new-listing')" data-tr="İlan Ver" data-en="Post Job">İlan Ver</button>
+      <button class="nav-btn" onclick="showPage('profile')" id="nav-username">Profil</button>
+      <button class="nav-btn" id="nav-admin-btn" style="display:none" onclick="showPage('admin')" data-tr="Admin" data-en="Admin">Admin</button>
+      <button class="nav-btn" onclick="logout()" data-tr="Çıkış" data-en="Logout">Çıkış</button>
+    </span>
+  </div>
+</nav>
+
+<!-- ═══════════ HOME PAGE ═══════════ -->
+<div id="page-home" class="page active">
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num" id="stat-hotel-listings">0</span>
+      <span class="stat-label" data-tr="Otel İlanı" data-en="Hotel Listings">Otel İlanı</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="stat-worker-listings">0</span>
+      <span class="stat-label" data-tr="Çalışan İlanı" data-en="Worker Listings">Çalışan İlanı</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="stat-total-users">0</span>
+      <span class="stat-label" data-tr="Kayıtlı Üye" data-en="Registered Members">Kayıtlı Üye</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-side hero-hotel" onclick="showPage('register', 'hotel')">
+      <div class="hero-icon">🏨</div>
+      <div class="hero-tag" data-tr="Oteller için" data-en="For Hotels">Oteller için</div>
+      <div class="hero-divider"></div>
+      <h1 class="hero-title display" data-tr="En İyi<br>Kadroyu<br>Bulun" data-en="Find Your<br>Best<br>Team">En İyi<br>Kadroyu<br>Bulun</h1>
+      <p class="hero-sub" data-tr="Kurumsal e-posta adresinizle kayıt olun, ilanlarınızı yayınlayın ve sektörün en nitelikli çalışanlarına ulaşın." data-en="Register with your corporate email, post listings, and reach the most qualified professionals in hospitality.">Kurumsal e-posta adresinizle kayıt olun, ilanlarınızı yayınlayın ve sektörün en nitelikli çalışanlarına ulaşın.</p>
+      <button class="hero-cta" data-tr="Otel Hesabı Aç →" data-en="Open Hotel Account →">Otel Hesabı Aç →</button>
+    </div>
+
+    <div class="hero-side hero-worker" onclick="showPage('register', 'worker')">
+      <div class="hero-icon">👤</div>
+      <div class="hero-tag" data-tr="Çalışanlar için" data-en="For Professionals">Çalışanlar için</div>
+      <div class="hero-divider"></div>
+      <h1 class="hero-title display" data-tr="Hayalinizdeki<br>Otelde<br>Çalışın" data-en="Work at Your<br>Dream<br>Hotel">Hayalinizdeki<br>Otelde<br>Çalışın</h1>
+      <p class="hero-sub" data-tr="Özgeçmişinizi yükleyin, iş ilanı verin ya da otellerin ilanlarına başvurun. Kariyerinizi bir üst seviyeye taşıyın." data-en="Upload your CV, post your availability, or apply to hotel listings. Take your career to the next level.">Özgeçmişinizi yükleyin, iş ilanı verin ya da otellerin ilanlarına başvurun. Kariyerinizi bir üst seviyeye taşıyın.</p>
+      <button class="hero-cta" data-tr="Hemen Başvur →" data-en="Get Started →">Hemen Başvur →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ REGISTER ═══════════ -->
+<div id="page-register" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="auth-card-title display" data-tr="Hesap Oluştur" data-en="Create Account">Hesap Oluştur</h1>
+      <p class="auth-card-sub" data-tr="Türkiye'nin otelcilik sektörü iş platformu" data-en="Turkey's hospitality job platform">Türkiye'nin otelcilik sektörü iş platformu</p>
+
+      <div class="type-toggle">
+        <button class="type-btn active" id="reg-btn-hotel" onclick="setRegType('hotel')" data-tr="🏨 Otel / İşveren" data-en="🏨 Hotel / Employer">🏨 Otel / İşveren</button>
+        <button class="type-btn" id="reg-btn-worker" onclick="setRegType('worker')" data-tr="👤 Çalışan / Aday" data-en="👤 Professional / Candidate">👤 Çalışan / Aday</button>
+      </div>
+
+      <!-- HOTEL FORM -->
+      <div id="reg-hotel-form">
+        <div id="verify-notice" class="verify-notice show">
+          <strong>⚠ Kurumsal e-posta zorunlu:</strong> Oteller yalnızca kurumsal (kişisel olmayan) e-posta adresiyle kayıt olabilir. Kayıt sonrası e-postanıza doğrulama kodu gönderilecektir.
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="Otel / İşletme Adı *" data-en="Hotel / Company Name *">Otel / İşletme Adı *</label>
+          <input type="text" id="reg-hotel-name" class="form-input" placeholder="Noxinn Deluxe Hotel" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-tr="Şehir *" data-en="City *">Şehir *</label>
+            <select id="reg-hotel-city" class="form-select">
+              <option value="">Seçin</option>
+              <option>Antalya</option><option>Muğla</option><option>İzmir</option>
+              <option>İstanbul</option><option>Balıkesir</option><option>Aydın</option>
+              <option>Mersin</option><option>Ankara</option><option>Diğer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-tr="Otel Kategorisi *" data-en="Hotel Category *">Otel Kategorisi *</label>
+            <select id="reg-hotel-cat" class="form-select">
+              <option value="">Seçin</option>
+              <option>5 Yıldız</option><option>4 Yıldız</option><option>3 Yıldız</option>
+              <option>Butik Otel</option><option>Resort</option><option>Apart Otel</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="Kurumsal E-posta *" data-en="Corporate Email *">Kurumsal E-posta *</label>
+          <input type="email" id="reg-hotel-email" class="form-input" placeholder="ik@oteliniz.com.tr" />
+          <div class="form-hint" data-tr="Gmail, Hotmail, Yahoo gibi kişisel adresler kabul edilmez." data-en="Personal addresses like Gmail or Hotmail are not accepted.">Gmail, Hotmail, Yahoo gibi kişisel adresler kabul edilmez.</div>
+          <div id="reg-hotel-email-err" class="form-error">Lütfen kurumsal bir e-posta adresi girin.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="Yetkili Kişi Adı Soyadı *" data-en="Contact Person *">Yetkili Kişi Adı Soyadı *</label>
+          <input type="text" id="reg-hotel-contact" class="form-input" placeholder="Ad Soyad" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="Şifre *" data-en="Password *">Şifre *</label>
+          <input type="password" id="reg-hotel-pw" class="form-input" />
+          <div class="form-hint" data-tr="En az 8 karakter, büyük/küçük harf ve rakam içermeli." data-en="At least 8 characters with uppercase, lowercase, and numbers.">En az 8 karakter, büyük/küçük harf ve rakam içermeli.</div>
+        </div>
+      </div>
+
+      <!-- WORKER FORM -->
+      <div id="reg-worker-form" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-tr="Ad *" data-en="First Name *">Ad *</label>
+            <input type="text" id="reg-worker-first" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-tr="Soyad *" data-en="Last Name *">Soyad *</label>
+            <input type="text" id="reg-worker-last" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="E-posta *" data-en="Email *">E-posta *</label>
+          <input type="email" id="reg-worker-email" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="Birincil Departman *" data-en="Primary Department *">Birincil Departman *</label>
+          <select id="reg-worker-dept" class="form-select">
+            <option value="">Seçin</option>
+            <option>Ön Büro</option><option>F&B / Restoran</option><option>Mutfak / Aşçılık</option>
+            <option>Housekeeping</option><option>Animasyon</option><option>SPA & Wellness</option>
+            <option>Satış & Pazarlama</option><option>Muhasebe & Finans</option>
+            <option>İK & Eğitim</option><option>Teknik Servis</option><option>Güvenlik</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="Deneyim Süresi *" data-en="Years of Experience *">Deneyim Süresi *</label>
+          <select id="reg-worker-exp" class="form-select">
+            <option value="">Seçin</option>
+            <option>Deneyimsiz (0-1 yıl)</option>
+            <option>1-3 yıl</option><option>3-5 yıl</option>
+            <option>5-10 yıl</option><option>10+ yıl</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="Şifre *" data-en="Password *">Şifre *</label>
+          <input type="password" id="reg-worker-pw" class="form-input" />
+        </div>
+      </div>
+
+      <!-- KVKK checkbox -->
+      <div style="margin-top:1rem;">
+        <div class="checkbox-row">
+          <input type="checkbox" id="reg-kvkk" />
+          <label for="reg-kvkk" class="checkbox-label">
+            <span data-tr="<a class='auth-link' onclick='showKVKK()'>KVKK Aydınlatma Metni</a>'ni okudum, kişisel verilerimin işlenmesine onay veriyorum. *" data-en="I have read the <a class='auth-link' onclick='showKVKK()'>KVKK Privacy Notice</a> and consent to processing of my personal data. *"><a class="auth-link" onclick="showKVKK()">KVKK Aydınlatma Metni</a>'ni okudum, kişisel verilerimin işlenmesine onay veriyorum. *</span>
+          </label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="reg-terms" />
+          <label for="reg-terms" class="checkbox-label" data-tr="Kullanım Koşulları'nı kabul ediyorum. *" data-en="I accept the Terms of Use. *">Kullanım Koşulları'nı kabul ediyorum. *</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="reg-commercial" />
+          <label for="reg-commercial" class="checkbox-label" data-tr="Ticari elektronik ileti almak istiyorum. (İsteğe bağlı)" data-en="I want to receive commercial communications. (Optional)">Ticari elektronik ileti almak istiyorum. (İsteğe bağlı)</label>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="doRegister()" data-tr="Hesap Oluştur" data-en="Create Account">Hesap Oluştur</button>
+
+      <p class="auth-switch">
+        <span data-tr="Zaten üye misiniz?" data-en="Already a member?">Zaten üye misiniz?</span>
+        <a class="auth-link" onclick="showPage('login')" data-tr=" Giriş yapın" data-en=" Log in"> Giriş yapın</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div id="page-login" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="auth-card-title display" data-tr="Giriş Yap" data-en="Log In">Giriş Yap</h1>
+      <p class="auth-card-sub" data-tr="Hesabınıza hoş geldiniz" data-en="Welcome back">Hesabınıza hoş geldiniz</p>
+
+      <div class="form-group">
+        <label class="form-label" data-tr="E-posta *" data-en="Email *">E-posta *</label>
+        <input type="email" id="login-email" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-tr="Şifre *" data-en="Password *">Şifre *</label>
+        <input type="password" id="login-pw" class="form-input" />
+        <div id="login-err" class="form-error">E-posta veya şifre hatalı.</div>
+      </div>
+
+      <button class="btn-primary" onclick="doLogin()" data-tr="Giriş Yap" data-en="Log In">Giriş Yap</button>
+
+      <p class="auth-switch" style="margin-top:0.75rem;">
+        <span data-tr="Hesabınız yok mu?" data-en="Don't have an account?">Hesabınız yok mu?</span>
+        <a class="auth-link" onclick="showPage('register')" data-tr=" Üye olun" data-en=" Sign up"> Üye olun</a>
+      </p>
+      <p class="auth-switch" style="margin-top:0.25rem; font-size:0.75rem; color:var(--text-muted);">
+        Demo: admin@workhotel.com / admin123 | hotel@noxinn.com.tr / hotel123 | worker@test.com / worker123
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ LISTINGS ═══════════ -->
+<div id="page-listings" class="page">
+  <div class="listings-wrap">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title display" data-tr="İlanlar" data-en="Listings">İlanlar</h1>
+        <p class="page-sub" id="listings-count"></p>
+      </div>
+      <button class="nav-btn-primary" onclick="showPage('new-listing')" data-tr="+ İlan Ver" data-en="+ Post Listing">+ İlan Ver</button>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label class="filter-label" data-tr="Arama" data-en="Search">Arama</label>
+        <input type="text" id="filter-search" class="filter-input" placeholder="Pozisyon, otel..." oninput="renderListings()" />
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" data-tr="Şehir" data-en="City">Şehir</label>
+        <select id="filter-city" class="filter-input" onchange="renderListings()">
+          <option value="">Tümü</option>
+          <option>Antalya</option><option>Muğla</option><option>İzmir</option>
+          <option>İstanbul</option><option>Mersin</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" data-tr="Departman" data-en="Department">Departman</label>
+        <select id="filter-dept" class="filter-input" onchange="renderListings()">
+          <option value="">Tümü</option>
+          <option>Ön Büro</option><option>F&B / Restoran</option><option>Mutfak / Aşçılık</option>
+          <option>Housekeeping</option><option>Animasyon</option><option>SPA & Wellness</option>
+          <option>Satış & Pazarlama</option><option>Teknik Servis</option>
+        </select>
+      </div>
+      <div class="filter-group" style="flex:0; min-width:100px;">
+        <label class="filter-label">&#8203;</label>
+        <button class="btn-secondary" onclick="clearFilters()" data-tr="Temizle" data-en="Clear">Temizle</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="setListingTab('all', this)" data-tr="Tüm İlanlar" data-en="All Listings">Tüm İlanlar</button>
+      <button class="tab" onclick="setListingTab('hotel', this)" data-tr="🏨 Otel İlanları" data-en="🏨 Hotel Listings">🏨 Otel İlanları</button>
+      <button class="tab" onclick="setListingTab('worker', this)" data-tr="👤 Çalışan İlanları" data-en="👤 Worker Listings">👤 Çalışan İlanları</button>
+    </div>
+
+    <div class="listings-grid" id="listings-container"></div>
+  </div>
+</div>
+
+<!-- ═══════════ NEW LISTING ═══════════ -->
+<div id="page-new-listing" class="page">
+  <div class="new-listing-wrap">
+    <div style="margin-bottom:1.5rem;">
+      <h1 class="page-title display" id="new-listing-title" data-tr="Yeni İlan" data-en="New Listing">Yeni İlan</h1>
+      <p class="page-sub" id="new-listing-sub" data-tr="İlanınızı aşağıdaki forma girin" data-en="Fill in the form below">İlanınızı aşağıdaki forma girin</p>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-title" data-tr="Temel Bilgiler" data-en="Basic Information">Temel Bilgiler</div>
+      <div class="form-group">
+        <label class="form-label" id="nl-title-label" data-tr="Pozisyon Adı *" data-en="Position Title *">Pozisyon Adı *</label>
+        <input type="text" id="nl-title" class="form-input" placeholder="Front Office Manager, Aşçı, Animatör..." />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" data-tr="Departman *" data-en="Department *">Departman *</label>
+          <select id="nl-dept" class="form-select">
+            <option value="">Seçin</option>
+            <option>Ön Büro</option><option>F&B / Restoran</option><option>Mutfak / Aşçılık</option>
+            <option>Housekeeping</option><option>Animasyon</option><option>SPA & Wellness</option>
+            <option>Satış & Pazarlama</option><option>Muhasebe & Finans</option>
+            <option>İK & Eğitim</option><option>Teknik Servis</option><option>Güvenlik</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="Şehir *" data-en="City *">Şehir *</label>
+          <select id="nl-city" class="form-select">
+            <option value="">Seçin</option>
+            <option>Antalya</option><option>Muğla</option><option>İzmir</option>
+            <option>İstanbul</option><option>Balıkesir</option><option>Aydın</option>
+            <option>Mersin</option><option>Ankara</option><option>Diğer</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" data-tr="İstihdam Türü" data-en="Employment Type">İstihdam Türü</label>
+          <select id="nl-contract" class="form-select">
+            <option>Tam Zamanlı</option><option>Yarı Zamanlı</option>
+            <option>Sezonluk</option><option>Stajyer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-tr="Deneyim Beklentisi" data-en="Required Experience">Deneyim Beklentisi</label>
+          <select id="nl-exp" class="form-select">
+            <option>Deneyimsiz olabilir</option>
+            <option>1-3 yıl</option><option>3-5 yıl</option>
+            <option>5-10 yıl</option><option>10+ yıl</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-title" data-tr="İlan Detayları" data-en="Listing Details">İlan Detayları</div>
+      <div class="form-group">
+        <label class="form-label" data-tr="İlan Açıklaması *" data-en="Description *">İlan Açıklaması *</label>
+        <textarea id="nl-desc" class="form-input" rows="5" style="resize:vertical;" placeholder="Pozisyon hakkında detaylı bilgi..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-tr="Yabancı Dil Tercihi" data-en="Language Preference">Yabancı Dil Tercihi</label>
+        <select id="nl-lang" class="form-select">
+          <option>Fark Etmez</option><option>İngilizce</option>
+          <option>Almanca</option><option>Rusça</option><option>Arapça</option>
+          <option>İngilizce + Almanca</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-title" data-tr="İletişim Tercihleri" data-en="Contact Preferences">İletişim Tercihleri</div>
+      <div class="form-group">
+        <label class="form-label" data-tr="İletişim E-postası *" data-en="Contact Email *">İletişim E-postası *</label>
+        <input type="email" id="nl-contact-email" class="form-input" />
+      </div>
+      <div class="checkbox-row" style="margin-top:0.5rem;">
+        <input type="checkbox" id="nl-kvkk" />
+        <label for="nl-kvkk" class="checkbox-label" data-tr="Bu ilan için başvuru sahiplerinin verilerini KVKK kapsamında işleyeceğimi ve saklayacağımı kabul ediyorum." data-en="I confirm I will process applicant data in compliance with KVKK.">Bu ilan için başvuru sahiplerinin verilerini KVKK kapsamında işleyeceğimi ve saklayacağımı kabul ediyorum.</label>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:1rem; margin-top:0.5rem;">
+      <button class="btn-secondary" onclick="showPage('listings')" data-tr="İptal" data-en="Cancel">İptal</button>
+      <button class="btn-primary" style="flex:1" onclick="submitListing()" data-tr="İlanı Yayınla" data-en="Publish Listing">İlanı Yayınla</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PROFILE ═══════════ -->
+<div id="page-profile" class="page">
+  <div class="profile-wrap">
+    <div class="profile-header">
+      <div class="profile-avatar" id="profile-avatar">A</div>
+      <div>
+        <div class="profile-name display" id="profile-name">—</div>
+        <div class="profile-role" id="profile-role">—</div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-card-title" data-tr="Hesap Bilgileri" data-en="Account Info">Hesap Bilgileri</div>
+      <table style="width:100%; font-size:0.85rem; border-collapse:collapse;">
+        <tr>
+          <td style="padding:8px 0; color:var(--text-muted); width:40%;" data-tr="E-posta" data-en="Email">E-posta</td>
+          <td id="profile-email" style="padding:8px 0; font-weight:500;">—</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 0; color:var(--text-muted);" data-tr="Hesap Türü" data-en="Account Type">Hesap Türü</td>
+          <td id="profile-type" style="padding:8px 0; font-weight:500;">—</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 0; color:var(--text-muted);" data-tr="Kayıt Tarihi" data-en="Registration Date">Kayıt Tarihi</td>
+          <td id="profile-date" style="padding:8px 0; font-weight:500;">—</td>
+        </tr>
+      </table>
+    </div>
+    <div class="section-card">
+      <div class="section-card-title" data-tr="İlanlarım" data-en="My Listings">İlanlarım</div>
+      <div id="my-listings-container"></div>
+    </div>
+    <div class="section-card" style="border:1px solid #F5C6C6;">
+      <div class="section-card-title" style="color:var(--danger);" data-tr="Hesap Yönetimi" data-en="Account Management">Hesap Yönetimi</div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem;" data-tr="Kişisel verilerinizi silme talebinde bulunmak için aşağıdaki butonu kullanın. Talebiniz KVKK kapsamında 30 gün içinde işleme alınır." data-en="To request deletion of your personal data under KVKK, use the button below. Your request will be processed within 30 days.">Kişisel verilerinizi silme talebinde bulunmak için aşağıdaki butonu kullanın. Talebiniz KVKK kapsamında 30 gün içinde işleme alınır.</p>
+      <button class="btn-secondary" style="border-color:#F5C6C6; color:var(--danger);" onclick="requestDataDeletion()" data-tr="Verilerimi Sil (KVKK)" data-en="Delete My Data (KVKK)">Verilerimi Sil (KVKK)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ADMIN ═══════════ -->
+<div id="page-admin" class="page">
+  <div class="admin-wrap">
+    <div class="admin-sidebar">
+      <div style="color:var(--gold); font-family:'Playfair Display',serif; font-size:1.1rem; padding:0 0.5rem 1rem; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:0.5rem;">WorkHotel Admin</div>
+      <div class="admin-nav-title">Panel</div>
+      <button class="admin-nav-btn active" onclick="setAdminTab('dashboard', this)">📊 Dashboard</button>
+      <div class="admin-nav-title">Yönetim</div>
+      <button class="admin-nav-btn" onclick="setAdminTab('listings', this)">📋 İlanlar</button>
+      <button class="admin-nav-btn" onclick="setAdminTab('users', this)">👥 Kullanıcılar</button>
+      <button class="admin-nav-btn" onclick="setAdminTab('hotels', this)">🏨 Oteller</button>
+      <div class="admin-nav-title">Sistem</div>
+      <button class="admin-nav-btn" onclick="setAdminTab('kvkk', this)">🔒 KVKK Talepleri</button>
+    </div>
+    <div class="admin-main" id="admin-main-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- KVKK Modal -->
+<div id="kvkk-modal" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('kvkk-modal')">✕</button>
+    <h2 class="modal-title display">KVKK Aydınlatma Metni</h2>
+    <p class="modal-sub">6698 Sayılı Kişisel Verilerin Korunması Kanunu Kapsamında</p>
+    <div class="kvkk-text">
+      <strong>1. Veri Sorumlusu</strong><br>
+      WorkHotel Dijital Hizmetler A.Ş. ("WorkHotel") olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca kişisel verilerinizin işlenmesi, muhafaza edilmesi ve üçüncü kişilerle paylaşılması konusunda veri sorumlusu sıfatını taşımaktayız.<br><br>
+      <strong>2. İşlenen Kişisel Veriler</strong><br>
+      Ad-soyad, e-posta adresi, telefon numarası, meslek bilgisi, iş deneyimi, eğitim durumu ve platforma yüklediğiniz belgeler işlenmektedir.<br><br>
+      <strong>3. Kişisel Verilerin İşlenme Amacı</strong><br>
+      Kişisel verileriniz; üyelik işlemlerinin gerçekleştirilmesi, iş ilanları ile aday eşleştirmesinin yapılması, platform güvenliğinin sağlanması ve yasal yükümlülüklerin yerine getirilmesi amaçlarıyla işlenmektedir.<br><br>
+      <strong>4. Kişisel Verilerin Aktarılması</strong><br>
+      Kişisel verileriniz; ilan sahibi işverenler ve ilgili kamu kurumları ile yasal zorunluluk çerçevesinde paylaşılabilir. Yurt dışına kişisel veri aktarımı yapılmamaktadır.<br><br>
+      <strong>5. Kişisel Verilerin Saklanma Süresi</strong><br>
+      Üyelik ilişkisi devam ettiği sürece ve üyelik sona erdikten sonra 3 yıl süreyle saklanacaktır.<br><br>
+      <strong>6. KVKK Kapsamındaki Haklarınız</strong><br>
+      KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlendiyse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmiş olması hâlinde bunların düzeltilmesini isteme, silinmesini veya yok edilmesini isteme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz.<br><br>
+      <strong>7. İletişim</strong><br>
+      Talepleriniz için: kvkk@workhotel.com.tr
+    </div>
+    <button class="btn-primary" onclick="closeModal('kvkk-modal')" data-tr="Anladım, Kapat" data-en="Understood, Close">Anladım, Kapat</button>
+  </div>
+</div>
+
+<!-- Listing Detail Modal -->
+<div id="detail-modal" class="modal-overlay">
+  <div class="modal" id="detail-modal-content" style="max-width:620px;"></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let currentLang = 'tr';
+let currentUser = null;
+let regType = 'hotel';
+let listingTab = 'all';
+
+const BLOCKED_DOMAINS = ['gmail','hotmail','yahoo','yandex','outlook','icloud','live','msn','me','aol'];
+
+// ─── SEED DATA ───
+const seedListings = [
+  { id:'L001', type:'hotel', title:'Front Office Manager', company:'Noxinn Deluxe Hotel', city:'Antalya', dept:'Ön Büro', exp:'5-10 yıl', contract:'Sezonluk', lang:'İngilizce + Almanca', desc:'5 yıldız ultra her şey dahil otelimiz için deneyimli Front Office Manager arıyoruz. PMS sistemlerine hakim, en az 2 yabancı dil bilen adaylara öncelik verilecektir.', email:'ik@noxinn.com.tr', date:'2025-06-10', status:'approved', userId:'U002' },
+  { id:'L002', type:'hotel', title:'Sous Chef', company:'Titanic Beach Lara', city:'Antalya', dept:'Mutfak / Aşçılık', exp:'3-5 yıl', contract:'Sezonluk', lang:'Fark Etmez', desc:'Uluslararası mutfak deneyimine sahip, yaratıcı ve takım çalışmasına yatkın Sous Chef pozisyonu için aday arıyoruz.', email:'hr@titanichotels.com', date:'2025-06-08', status:'approved', userId:'U002' },
+  { id:'L003', type:'worker', title:'Deneyimli Animatör — Sezon 2025', company:'', city:'Muğla', dept:'Animasyon', exp:'1-3 yıl', contract:'Sezonluk', lang:'İngilizce', desc:'5 yıllık animasyon deneyimim var. Sahne gösterileri, aqua park aktiviteleri ve çocuk animasyonunda uzmanım. Bodrum veya Marmaris bölgesinde sezon fırsatı arıyorum.', email:'animator@email.com', date:'2025-06-09', status:'approved', userId:'U003' },
+  { id:'L004', type:'hotel', title:'SPA Terapist', company:'Kaya Palazzo Resort', city:'Muğla', dept:'SPA & Wellness', exp:'1-3 yıl', contract:'Tam Zamanlı', lang:'İngilizce', desc:'Massage, cilt bakımı ve Hammam konusunda sertifikalı SPA terapisti aranmaktadır. Yabancı uyruklu misafirlerle iletişim kurabilecek düzeyde İngilizce şartı aranmaktadır.', email:'spa@kayahotels.com', date:'2025-06-07', status:'approved', userId:'U002' },
+  { id:'L005', type:'worker', title:'F&B Supervisor — Tam Zamanlı', company:'', city:'İstanbul', dept:'F&B / Restoran', exp:'3-5 yıl', contract:'Tam Zamanlı', lang:'İngilizce', desc:'İstanbul\'da tam zamanlı F&B Supervisor pozisyonu arıyorum. 5 yıllık lüks otelcilik deneyimim mevcut. Micros POS ve F&B maliyet kontrolü konularında deneyimliyim.', email:'fbsupervisor@email.com', date:'2025-06-06', status:'approved', userId:'U003' },
+  { id:'L006', type:'hotel', title:'Satış & Pazarlama Müdürü', company:'Limak Hotels Group', city:'İstanbul', dept:'Satış & Pazarlama', exp:'5-10 yıl', contract:'Tam Zamanlı', lang:'İngilizce', desc:'İstanbul genel merkezimiz için B2B satış kanallarında deneyimli, tercihen uluslararası otel zinciri geçmişine sahip Satış & Pazarlama Müdürü aranmaktadır.', email:'hr@limakhotels.com', date:'2025-06-05', status:'approved', userId:'U002' },
+];
+
+const seedUsers = [
+  { id:'U001', type:'admin', email:'admin@workhotel.com', pw:'admin123', name:'Platform Admin', role:'Sistem Yöneticisi', date:'2025-01-01', status:'active' },
+  { id:'U002', type:'hotel', email:'hotel@noxinn.com.tr', pw:'hotel123', name:'Noxinn HR', role:'Otel Hesabı', hotel:'Noxinn Deluxe Hotel', city:'Antalya', cat:'5 Yıldız', date:'2025-03-15', status:'active' },
+  { id:'U003', type:'worker', email:'worker@test.com', pw:'worker123', name:'Ali Yıldız', role:'Çalışan Hesabı', dept:'Animasyon', exp:'1-3 yıl', date:'2025-04-10', status:'active' },
+];
+
+// ─── LOCAL STORAGE ───
+function getUsers() {
+  return JSON.parse(localStorage.getItem('oj_users') || '[]');
+}
+function getListings() {
+  return JSON.parse(localStorage.getItem('oj_listings') || '[]');
+}
+function saveUsers(u) { localStorage.setItem('oj_users', JSON.stringify(u)); }
+function saveListings(l) { localStorage.setItem('oj_listings', JSON.stringify(l)); }
+
+function initData() {
+  if (!getUsers().length) saveUsers(seedUsers);
+  if (!getListings().length) saveListings(seedListings);
+}
+
+// ═══════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════
+function showPage(page, hint) {
+  // auth guard
+  const authPages = ['listings','new-listing','profile'];
+  const adminPages = ['admin'];
+  if (authPages.includes(page) && !currentUser) { showPage('login'); return; }
+  if (adminPages.includes(page) && (!currentUser || currentUser.type !== 'admin')) { showPage('login'); return; }
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+
+  if (page === 'register' && hint) setRegType(hint);
+  if (page === 'listings') renderListings();
+  if (page === 'new-listing') prepNewListing();
+  if (page === 'profile') renderProfile();
+  if (page === 'admin') { renderAdminDashboard(); }
+  if (page === 'home') updateStats();
+}
+
+// ═══════════════════════════════════════════════
+//  LANGUAGE
+// ═══════════════════════════════════════════════
+function toggleLang() {
+  currentLang = currentLang === 'tr' ? 'en' : 'tr';
+  document.querySelector('.lang-btn').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-tr]').forEach(el => {
+    const val = el.getAttribute('data-' + currentLang);
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = val;
+    else el.innerHTML = val;
+  });
+}
+
+// ═══════════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════════
+function setRegType(type) {
+  regType = type;
+  document.getElementById('reg-hotel-form').style.display = type === 'hotel' ? 'block' : 'none';
+  document.getElementById('reg-worker-form').style.display = type === 'worker' ? 'block' : 'none';
+  document.getElementById('reg-btn-hotel').className = 'type-btn' + (type === 'hotel' ? ' active' : '');
+  document.getElementById('reg-btn-worker').className = 'type-btn' + (type === 'worker' ? ' active' : '');
+}
+
+function isCorporateEmail(email) {
+  const domain = email.split('@')[1];
+  if (!domain) return false;
+  const base = domain.split('.')[0].toLowerCase();
+  return !BLOCKED_DOMAINS.includes(base);
+}
+
+function doRegister() {
+  if (!document.getElementById('reg-kvkk').checked) {
+    showToast('KVKK metnini onaylamanız zorunludur.', 'error'); return;
+  }
+  if (!document.getElementById('reg-terms').checked) {
+    showToast('Kullanım koşullarını kabul etmeniz zorunludur.', 'error'); return;
+  }
+
+  const users = getUsers();
+  let newUser = {};
+
+  if (regType === 'hotel') {
+    const name = document.getElementById('reg-hotel-name').value.trim();
+    const city = document.getElementById('reg-hotel-city').value;
+    const cat = document.getElementById('reg-hotel-cat').value;
+    const email = document.getElementById('reg-hotel-email').value.trim().toLowerCase();
+    const contact = document.getElementById('reg-hotel-contact').value.trim();
+    const pw = document.getElementById('reg-hotel-pw').value;
+
+    if (!name || !city || !cat || !email || !contact || !pw) {
+      showToast('Lütfen tüm zorunlu alanları doldurun.', 'error'); return;
+    }
+    if (!isCorporateEmail(email)) {
+      document.getElementById('reg-hotel-email-err').classList.add('show');
+      showToast('Kurumsal e-posta adresi giriniz.', 'error'); return;
+    }
+    document.getElementById('reg-hotel-email-err').classList.remove('show');
+    if (users.find(u => u.email === email)) {
+      showToast('Bu e-posta adresi zaten kayıtlı.', 'error'); return;
+    }
+    if (pw.length < 8) { showToast('Şifre en az 8 karakter olmalı.', 'error'); return; }
+
+    newUser = {
+      id: 'U' + Date.now(), type: 'hotel', email, pw, name: contact,
+      role: 'Otel Hesabı', hotel: name, city, cat,
+      date: new Date().toISOString().split('T')[0], status: 'pending'
+    };
+  } else {
+    const first = document.getElementById('reg-worker-first').value.trim();
+    const last = document.getElementById('reg-worker-last').value.trim();
+    const email = document.getElementById('reg-worker-email').value.trim().toLowerCase();
+    const dept = document.getElementById('reg-worker-dept').value;
+    const exp = document.getElementById('reg-worker-exp').value;
+    const pw = document.getElementById('reg-worker-pw').value;
+
+    if (!first || !last || !email || !dept || !exp || !pw) {
+      showToast('Lütfen tüm zorunlu alanları doldurun.', 'error'); return;
+    }
+    if (users.find(u => u.email === email)) {
+      showToast('Bu e-posta adresi zaten kayıtlı.', 'error'); return;
+    }
+    if (pw.length < 8) { showToast('Şifre en az 8 karakter olmalı.', 'error'); return; }
+
+    newUser = {
+      id: 'U' + Date.now(), type: 'worker', email, pw,
+      name: first + ' ' + last, role: 'Çalışan Hesabı', dept, exp,
+      date: new Date().toISOString().split('T')[0], status: 'active'
+    };
+  }
+
+  users.push(newUser);
+  saveUsers(users);
+
+  if (regType === 'hotel') {
+    showToast('Hesabınız oluşturuldu! Kurumsal e-postanıza doğrulama bağlantısı gönderildi.', 'success');
+    // auto-login for demo
+    currentUser = newUser;
+    updateNavAuth();
+    showPage('listings');
+  } else {
+    currentUser = newUser;
+    updateNavAuth();
+    showToast('Hesabınız oluşturuldu! Hoş geldiniz.', 'success');
+    showPage('listings');
+  }
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pw = document.getElementById('login-pw').value;
+  const users = getUsers();
+  const user = users.find(u => u.email === email && u.pw === pw);
+
+  if (!user) {
+    document.getElementById('login-err').classList.add('show');
+    return;
+  }
+  document.getElementById('login-err').classList.remove('show');
+  currentUser = user;
+  updateNavAuth();
+  showToast('Hoş geldiniz, ' + user.name + '!', 'success');
+  showPage(user.type === 'admin' ? 'admin' : 'listings');
+}
+
+function logout() {
+  currentUser = null;
+  updateNavAuth();
+  showPage('home');
+  showToast('Başarıyla çıkış yapıldı.', 'success');
+}
+
+function updateNavAuth() {
+  const loggedIn = !!currentUser;
+  document.getElementById('nav-auth-links').style.display = loggedIn ? 'none' : 'flex';
+  document.getElementById('nav-user-links').style.display = loggedIn ? 'flex' : 'none';
+  if (loggedIn) {
+    document.getElementById('nav-username').textContent = currentUser.name.split(' ')[0];
+    document.getElementById('nav-admin-btn').style.display = currentUser.type === 'admin' ? 'block' : 'none';
+  }
+  updateStats();
+}
+
+// ═══════════════════════════════════════════════
+//  LISTINGS
+// ═══════════════════════════════════════════════
+function setListingTab(tab, btn) {
+  listingTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderListings();
+}
+
+function clearFilters() {
+  document.getElementById('filter-search').value = '';
+  document.getElementById('filter-city').value = '';
+  document.getElementById('filter-dept').value = '';
+  renderListings();
+}
+
+function renderListings() {
+  const listings = getListings().filter(l => l.status === 'approved');
+  const search = document.getElementById('filter-search').value.toLowerCase();
+  const city = document.getElementById('filter-city').value;
+  const dept = document.getElementById('filter-dept').value;
+
+  let filtered = listings.filter(l => {
+    const matchTab = listingTab === 'all' || l.type === listingTab;
+    const matchSearch = !search || l.title.toLowerCase().includes(search) || (l.company||'').toLowerCase().includes(search) || l.desc.toLowerCase().includes(search);
+    const matchCity = !city || l.city === city;
+    const matchDept = !dept || l.dept === dept;
+    return matchTab && matchSearch && matchCity && matchDept;
+  });
+
+  // sort newest first
+  filtered.sort((a,b) => b.date.localeCompare(a.date));
+
+  document.getElementById('listings-count').textContent = filtered.length + (currentLang === 'tr' ? ' ilan bulundu' : ' listings found');
+
+  const container = document.getElementById('listings-container');
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-title">${currentLang==='tr'?'Sonuç bulunamadı':'No results found'}</div><div class="empty-sub">${currentLang==='tr'?'Farklı filtreler deneyin':'Try different filters'}</div></div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(l => `
+    <div class="listing-card ${l.type}-card" onclick="showDetail('${l.id}')">
+      <div>
+        <div class="listing-title">${l.title}</div>
+        <div class="listing-company">${l.type==='hotel' ? l.company : (currentLang==='tr'?'Bireysel Aday':'Individual Candidate')} • ${l.city}</div>
+        <div class="listing-tags">
+          <span class="tag tag-dept">${l.dept}</span>
+          <span class="tag tag-city">${l.city}</span>
+          <span class="tag tag-exp">${l.exp}</span>
+          <span class="tag tag-contract">${l.contract}</span>
+          ${l.lang !== 'Fark Etmez' ? `<span class="tag tag-lang">${l.lang}</span>` : ''}
+        </div>
+      </div>
+      <div class="listing-meta">
+        <div class="listing-date">${formatDate(l.date)}</div>
+        <span class="listing-type-badge ${l.type==='hotel'?'badge-hotel':'badge-worker'}">${l.type==='hotel'?(currentLang==='tr'?'Otel İlanı':'Hotel Job'):(currentLang==='tr'?'Çalışan İlanı':'Worker')}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function showDetail(id) {
+  const l = getListings().find(x => x.id === id);
+  if (!l) return;
+  const modal = document.getElementById('detail-modal-content');
+  const initials = l.type === 'hotel' ? (l.company||'?').slice(0,2).toUpperCase() : '👤';
+  modal.innerHTML = `
+    <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
+    <div class="detail-header">
+      <div class="detail-logo">${l.type==='hotel' ? initials : '👤'}</div>
+      <div>
+        <div class="detail-title">${l.title}</div>
+        <div class="detail-company">${l.type==='hotel' ? l.company : (currentLang==='tr'?'Bireysel Aday':'Individual Candidate')} — ${l.city}</div>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1.25rem;">
+      <span class="tag tag-dept">${l.dept}</span>
+      <span class="tag tag-contract">${l.contract}</span>
+      <span class="tag tag-exp">${l.exp}</span>
+      ${l.lang !== 'Fark Etmez' ? `<span class="tag tag-lang">${l.lang}</span>` : ''}
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title">${currentLang==='tr'?'İlan Açıklaması':'Description'}</div>
+      <div class="detail-text">${l.desc}</div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title">${currentLang==='tr'?'İletişim':'Contact'}</div>
+      <div class="detail-text">${l.email}</div>
+    </div>
+    <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:1rem; background:var(--cream); padding:0.75rem; border-radius:var(--radius);">
+      🔒 ${currentLang==='tr'?'Bu ilanla ilgili paylaşacağınız kişisel veriler KVKK kapsamında işlenecektir.':'Personal data shared for this listing will be processed in accordance with KVKK.'}
+    </div>
+    <button class="apply-btn" onclick="applyToListing('${l.id}')">${currentLang==='tr'?'Başvur / İletişime Geç':'Apply / Contact'}</button>
+  `;
+  document.getElementById('detail-modal').classList.add('open');
+}
+
+
+function applyToListing(id) {
+  if (!currentUser) { closeModal('detail-modal'); showPage('login'); return; }
+  showToast(currentLang==='tr'?'Başvurunuz iletildi!':'Application sent!', 'success');
+  closeModal('detail-modal');
+}
+
+function prepNewListing() {
+  if (!currentUser) return;
+  document.getElementById('new-listing-title').textContent = currentLang==='tr'?'Yeni İlan':'New Listing';
+  document.getElementById('nl-contact-email').value = currentUser.email || '';
+}
+
+function submitListing() {
+  if (!currentUser) return;
+  const title = document.getElementById('nl-title').value.trim();
+  const dept = document.getElementById('nl-dept').value;
+  const city = document.getElementById('nl-city').value;
+  const desc = document.getElementById('nl-desc').value.trim();
+  const contactEmail = document.getElementById('nl-contact-email').value.trim();
+  if (!title || !dept || !city || !desc || !contactEmail) {
+    showToast(currentLang==='tr'?'Lütfen zorunlu alanları doldurun.':'Please fill required fields.', 'error'); return;
+  }
+  if (!document.getElementById('nl-kvkk').checked) {
+    showToast(currentLang==='tr'?'KVKK onayı gereklidir.':'KVKK consent required.', 'error'); return;
+  }
+  const isHotel = currentUser.type === 'hotel';
+  const newListing = {
+    id: 'L' + Date.now(),
+    type: isHotel ? 'hotel' : 'worker',
+    title, company: isHotel ? (currentUser.hotel || currentUser.name) : '',
+    city, dept,
+    exp: document.getElementById('nl-exp').value,
+    contract: document.getElementById('nl-contract').value,
+    lang: document.getElementById('nl-lang').value,
+    desc, email: contactEmail,
+    date: new Date().toISOString().split('T')[0],
+    status: currentUser.type === 'admin' ? 'approved' : 'pending',
+    userId: currentUser.id
+  };
+  const listings = getListings();
+  listings.push(newListing);
+  saveListings(listings);
+  showToast(currentLang==='tr'?'İlanınız onay için gönderildi!':'Listing submitted for review!', 'success');
+  showPage('listings');
+}
+
+function renderProfile() {
+  if (!currentUser) return;
+  const initials = currentUser.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('profile-avatar').textContent = initials;
+  document.getElementById('profile-name').textContent = currentUser.name;
+  document.getElementById('profile-role').textContent = currentUser.role + (currentUser.hotel ? ' — ' + currentUser.hotel : '');
+  document.getElementById('profile-email').textContent = currentUser.email;
+  document.getElementById('profile-type').textContent = currentUser.type === 'hotel' ? '🏨 Otel / İşveren' : currentUser.type === 'admin' ? '🔑 Admin' : '👤 Çalışan / Aday';
+  document.getElementById('profile-date').textContent = formatDate(currentUser.date);
+  const myListings = getListings().filter(l => l.userId === currentUser.id);
+  const ml = document.getElementById('my-listings-container');
+  if (!myListings.length) {
+    ml.innerHTML = '<p style="font-size:0.83rem; color:var(--text-muted);">Henüz ilan vermediniz.</p>';
+  } else {
+    ml.innerHTML = myListings.map(l => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--cream-dark);">
+        <div>
+          <div style="font-size:0.88rem; font-weight:500;">${l.title}</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">${l.city} · ${formatDate(l.date)}</div>
+        </div>
+        <span class="status-badge status-${l.status}">${l.status==='approved'?'Yayında':l.status==='pending'?'Onay Bekliyor':'Reddedildi'}</span>
+      </div>
+    `).join('');
+  }
+}
+
+function requestDataDeletion() {
+  showToast(currentLang==='tr'?'Veri silme talebiniz alındı. 30 gün içinde işleme alınacaktır.':'Data deletion request received. Will be processed within 30 days.', 'success');
+}
+
+let adminTab = 'dashboard';
+function setAdminTab(tab, btn) {
+  adminTab = tab;
+  document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (tab === 'dashboard') renderAdminDashboard();
+  else if (tab === 'listings') renderAdminListings();
+  else if (tab === 'users') renderAdminUsers();
+  else if (tab === 'hotels') renderAdminHotels();
+  else if (tab === 'kvkk') renderAdminKVKK();
+}
+
+function renderAdminDashboard() {
+  const listings = getListings();
+  const users = getUsers();
+  const pending = listings.filter(l => l.status === 'pending').length;
+  const approved = listings.filter(l => l.status === 'approved').length;
+  const hotels = users.filter(u => u.type === 'hotel').length;
+  const workers = users.filter(u => u.type === 'worker').length;
+  document.getElementById('admin-main-content').innerHTML = `
+    <div class="admin-header">
+      <div class="admin-title display">Dashboard</div>
+      <div class="admin-sub">Platform genel özeti</div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-label">Toplam İlan</div><div class="metric-value">${listings.length}</div></div>
+      <div class="metric-card"><div class="metric-label">Onay Bekleyen</div><div class="metric-value">${pending}</div><div class="metric-delta pending">${pending} ilan beklemede</div></div>
+      <div class="metric-card"><div class="metric-label">Otel Üye</div><div class="metric-value">${hotels}</div></div>
+      <div class="metric-card"><div class="metric-label">Çalışan Üye</div><div class="metric-value">${workers}</div></div>
+    </div>
+    <div class="section-card">
+      <div class="section-card-title">Onay Bekleyen İlanlar</div>
+      ${renderPendingTable()}
+    </div>`;
+}
+
+function renderPendingTable() {
+  const pending = getListings().filter(l => l.status === 'pending');
+  if (!pending.length) return '<p style="font-size:0.83rem; color:var(--text-muted);">Bekleyen ilan yok.</p>';
+  return `<table class="data-table"><thead><tr><th>Başlık</th><th>Tür</th><th>Şehir</th><th>Tarih</th><th>İşlem</th></tr></thead><tbody>
+    ${pending.map(l=>`<tr><td>${l.title}</td><td>${l.type==='hotel'?'Otel':'Çalışan'}</td><td>${l.city}</td><td>${formatDate(l.date)}</td><td style="display:flex;gap:6px;"><button class="action-btn approve" onclick="adminAction('${l.id}','approved')">Onayla</button><button class="action-btn reject" onclick="adminAction('${l.id}','rejected')">Reddet</button></td></tr>`).join('')}
+  </tbody></table>`;
+}
+
+function renderAdminListings() {
+  const listings = getListings();
+  document.getElementById('admin-main-content').innerHTML = `
+    <div class="admin-header"><div class="admin-title display">İlanlar</div><div class="admin-sub">${listings.length} toplam ilan</div></div>
+    <div class="section-card"><table class="data-table"><thead><tr><th>Başlık</th><th>Tür</th><th>Şehir</th><th>Durum</th><th>Tarih</th><th>İşlem</th></tr></thead><tbody>
+      ${listings.map(l=>`<tr><td>${l.title}</td><td>${l.type==='hotel'?'Otel':'Çalışan'}</td><td>${l.city}</td>
+        <td><span class="status-badge status-${l.status}">${l.status==='approved'?'Yayında':l.status==='pending'?'Bekliyor':'Reddedildi'}</span></td>
+        <td>${formatDate(l.date)}</td>
+        <td style="display:flex;gap:4px;flex-wrap:wrap;">
+          ${l.status!=='approved'?`<button class="action-btn approve" onclick="adminAction('${l.id}','approved')">Onayla</button>`:''}
+          ${l.status!=='rejected'?`<button class="action-btn reject" onclick="adminAction('${l.id}','rejected')">Reddet</button>`:''}
+          <button class="action-btn" onclick="adminDelete('${l.id}')">Sil</button>
+        </td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function renderAdminUsers() {
+  const users = getUsers().filter(u => u.type !== 'admin');
+  document.getElementById('admin-main-content').innerHTML = `
+    <div class="admin-header"><div class="admin-title display">Kullanıcılar</div><div class="admin-sub">${users.length} kayıtlı üye</div></div>
+    <div class="section-card"><table class="data-table"><thead><tr><th>Ad</th><th>E-posta</th><th>Tür</th><th>Durum</th><th>Kayıt</th><th>İşlem</th></tr></thead><tbody>
+      ${users.map(u=>`<tr><td>${u.name}</td><td>${u.email}</td><td>${u.type==='hotel'?'🏨 Otel':'👤 Çalışan'}</td>
+        <td><span class="status-badge ${u.status==='active'?'status-approved':'status-pending'}">${u.status==='active'?'Aktif':'Pasif'}</span></td>
+        <td>${formatDate(u.date)}</td>
+        <td><button class="action-btn ${u.status==='active'?'reject':'approve'}" onclick="toggleUser('${u.id}')">${u.status==='active'?'Askıya Al':'Aktif Et'}</button></td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function renderAdminHotels() {
+  const hotels = getUsers().filter(u => u.type === 'hotel');
+  document.getElementById('admin-main-content').innerHTML = `
+    <div class="admin-header"><div class="admin-title display">Oteller</div><div class="admin-sub">${hotels.length} kayıtlı otel</div></div>
+    <div class="section-card"><table class="data-table"><thead><tr><th>Otel Adı</th><th>Şehir</th><th>Kategori</th><th>Yetkili</th><th>E-posta</th><th>Durum</th></tr></thead><tbody>
+      ${hotels.map(h=>`<tr><td>${h.hotel||'—'}</td><td>${h.city||'—'}</td><td>${h.cat||'—'}</td><td>${h.name}</td><td>${h.email}</td>
+        <td><span class="status-badge ${h.status==='active'?'status-approved':'status-pending'}">${h.status==='active'?'Aktif':'Doğrulama Bekliyor'}</span></td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function renderAdminKVKK() {
+  document.getElementById('admin-main-content').innerHTML = `
+    <div class="admin-header"><div class="admin-title display">KVKK Talepleri</div><div class="admin-sub">6698 sayılı kanun kapsamındaki kullanıcı talepleri</div></div>
+    <div class="section-card">
+      <table class="data-table"><thead><tr><th>Kullanıcı</th><th>Talep Türü</th><th>Tarih</th><th>Durum</th><th>İşlem</th></tr></thead>
+      <tbody><tr><td>demo@ornek.com</td><td>Veri Silme</td><td>${formatDate(new Date().toISOString().split('T')[0])}</td>
+        <td><span class="status-badge status-pending">Bekliyor</span></td>
+        <td><button class="action-btn approve" onclick="showToast('Talep işleme alındı.','success')">İşleme Al</button></td></tr></tbody>
+      </table>
+    </div>
+    <div class="section-card" style="margin-top:1rem;">
+      <div class="section-card-title">KVKK Saklama Politikası</div>
+      <p style="font-size:0.82rem; color:var(--text-mid); line-height:1.7;">Üyelik verileri ilişki sonrası <strong>3 yıl</strong> saklanır. İlan verileri <strong>2 yıl</strong>. Silme talepleri <strong>30 gün</strong> içinde işleme alınır.</p>
+    </div>`;
+}
+
+function adminAction(id, status) {
+  const listings = getListings();
+  const l = listings.find(x => x.id === id);
+  if (l) { l.status = status; saveListings(listings); }
+  showToast(status === 'approved' ? 'İlan yayına alındı.' : 'İlan reddedildi.', 'success');
+  if (adminTab === 'dashboard') renderAdminDashboard(); else renderAdminListings();
+  updateStats();
+}
+
+function adminDelete(id) {
+  saveListings(getListings().filter(l => l.id !== id));
+  showToast('İlan silindi.', 'success');
+  renderAdminListings(); updateStats();
+}
+
+function toggleUser(id) {
+  const users = getUsers();
+  const u = users.find(x => x.id === id);
+  if (u) { u.status = u.status === 'active' ? 'suspended' : 'active'; saveUsers(users); }
+  showToast('Kullanıcı durumu güncellendi.', 'success');
+  renderAdminUsers();
+}
+
+function updateStats() {
+  const listings = getListings().filter(l => l.status === 'approved');
+  const users = getUsers();
+  document.getElementById('stat-hotel-listings').textContent = listings.filter(l=>l.type==='hotel').length;
+  document.getElementById('stat-worker-listings').textContent = listings.filter(l=>l.type==='worker').length;
+  document.getElementById('stat-total-users').textContent = users.filter(u=>u.type!=='admin').length;
+}
+
+function formatDate(d) {
+  if (!d) return '—';
+  const dt = new Date(d);
+  return dt.toLocaleDateString(currentLang === 'tr' ? 'tr-TR' : 'en-GB', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast show ' + type;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function showKVKK() { document.getElementById('kvkk-modal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+initData();
+updateStats();
+</script>
+</body>
+</html>
